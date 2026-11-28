@@ -395,12 +395,16 @@
       </div>
 
       <!-- Панель инструментов (видна только Офицерам и Владельцу) -->
-      <div class="officer-only hidden p-3 border-b border-slate-800 space-y-2 max-h-[44vh] overflow-y-auto thin-scroll">
-        <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
-          <span>Инструменты и постройки</span>
+      <div class="officer-only hidden border-b border-slate-800 shrink-0">
+        <div class="px-3 py-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          <button type="button" onclick="toggleOfficerToolsSection()" class="flex items-center gap-1.5 hover:text-white transition">
+            <i id="officerToolsChevron" class="fa-solid fa-chevron-down text-[10px] text-sky-400 transition-transform"></i>
+            <span>Инструменты и постройки</span>
+          </button>
           <button type="button" onclick="clearMapConfirm()" class="text-rose-400 hover:text-rose-300 font-normal normal-case">Сброс к шаблону</button>
         </div>
 
+        <div id="officerToolsBody" class="px-3 pb-3 space-y-2 max-h-[38vh] overflow-y-auto thin-scroll">
         <div class="grid grid-cols-2 gap-1.5 text-[11px]">
           <button type="button" data-tool="pan" onclick="setTool('pan')" class="tool-btn active px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold flex items-center gap-1.5 transition">
             <i class="fa-solid fa-hand text-sky-400"></i><span>Двигать / Выбор</span>
@@ -481,23 +485,34 @@
             class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none" />
           <div class="text-[10px] text-slate-400">Зоны лежат под зданиями и не мешают ставить топки. В режиме «Удалить» кликните по зоне.</div>
         </div>
+        </div>
       </div>
 
-      <!-- Фильтры и сортировка списка игроков -->
-      <div class="p-3 border-b border-slate-800 space-y-2 text-xs">
-        <div class="flex items-center justify-between">
+      <!-- Поиск игрока и сворачиваемые фильтры -->
+      <div class="p-3 border-b border-slate-800 space-y-2 text-xs shrink-0">
+        <div class="flex items-center justify-between gap-2">
           <span class="font-bold text-white">Топки игроков (2×2)</span>
-          <span id="placedCounter" class="font-mono text-[11px] text-emerald-400">0 / 0</span>
+          <div class="flex items-center gap-2">
+            <span id="placedCounter" class="font-mono text-[11px] text-emerald-400">0 / 0</span>
+            <button type="button" id="toggleSidebarFiltersBtn" onclick="toggleSidebarFilters()"
+              class="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300 flex items-center gap-1 transition">
+              <i class="fa-solid fa-sliders text-amber-400"></i>
+              <span id="toggleSidebarFiltersLabel">Фильтры</span>
+            </button>
+          </div>
         </div>
         <div class="relative flex items-center">
           <i class="fa-solid fa-magnifying-glass absolute left-2.5 text-sky-400 text-[11px] pointer-events-none"></i>
-          <input id="playerSearchInput" type="text" autocomplete="off" oninput="renderPlayersSidebar()" placeholder="Поиск игрока по нику или ID..."
-            class="w-full bg-slate-900 border border-sky-500/50 focus:border-sky-400 rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none" />
+          <input id="playerSearchInput" type="search" autocomplete="off" oninput="renderPlayersSidebar()" placeholder="Поиск игрока по нику или ID..."
+            class="w-full bg-slate-900 border border-sky-500/60 focus:border-sky-400 rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none" />
           <button id="playerSearchClearBtn" type="button" onclick="clearPlayerSearch()" title="Очистить поиск игрока"
             class="hidden absolute right-2 text-slate-400 hover:text-rose-400 px-0.5 text-xs">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
+
+        <!-- Доп. фильтры и фильтр по герою (скрыты по умолчанию, чтобы не путать с поиском игрока) -->
+        <div id="sidebarExtraFilters" class="hidden space-y-2 pt-1">
         <div class="grid grid-cols-2 gap-1.5">
           <select id="placedFilterSelect" onchange="renderPlayersSidebar()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-200">
             <option value="all">Все игроки</option>
@@ -548,6 +563,7 @@
           <input id="onlyWithHeroCheck" type="checkbox" onchange="renderPlayersSidebar()" class="accent-amber-500 w-3.5 h-3.5 rounded" />
           <span>Показать только тех, у кого настроен герой</span>
         </label>
+        </div>
       </div>
 
       <!-- Прокручиваемый список игроков -->
@@ -3352,6 +3368,36 @@
         .replace(/ё/g, 'е');
     }
 
+    function toggleOfficerToolsSection(forceState = null) {
+      const body = document.getElementById('officerToolsBody');
+      const chev = document.getElementById('officerToolsChevron');
+      if (!body) return;
+      const shouldHide = forceState !== null ? !forceState : !body.classList.contains('hidden');
+      body.classList.toggle('hidden', shouldHide);
+      if (chev) chev.classList.toggle('-rotate-90', shouldHide);
+    }
+
+    function toggleSidebarFilters() {
+      const box = document.getElementById('sidebarExtraFilters');
+      if (!box) return;
+      box.classList.toggle('hidden');
+    }
+
+    function updateSidebarFiltersBadge() {
+      const btn = document.getElementById('toggleSidebarFiltersBtn');
+      const lbl = document.getElementById('toggleSidebarFiltersLabel');
+      if (!btn || !lbl) return;
+      const placed = document.getElementById('placedFilterSelect')?.value || 'all';
+      const trait = document.getElementById('traitFilterSelect')?.value || 'all';
+      const hero = document.getElementById('heroFilterSelect')?.value || '';
+      const activeCount = (placed !== 'all' ? 1 : 0) + (trait !== 'all' ? 1 : 0) + (hero ? 1 : 0);
+
+      lbl.textContent = activeCount > 0 ? `Фильтры (${activeCount})` : 'Фильтры';
+      btn.className = activeCount > 0
+        ? 'px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/70 text-[10px] font-bold text-amber-200 flex items-center gap-1 transition'
+        : 'px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300 flex items-center gap-1 transition';
+    }
+
     function clearPlayerSearch() {
       const inp = document.getElementById('playerSearchInput');
       if (inp) {
@@ -3374,6 +3420,7 @@
       const sortBy = document.getElementById('sortPlayersSelect').value;
       const heroKey = document.getElementById('heroFilterSelect')?.value || '';
       const onlyWithHero = document.getElementById('onlyWithHeroCheck')?.checked || false;
+      updateSidebarFiltersBadge();
 
       const players = getFilteredPlayers();
       const placedMap = new Map();
@@ -4668,6 +4715,7 @@
       preloadSprite('target', 'assets/target.png');
 
       initHeroFilterOptions();
+      if (window.innerWidth < 1024) toggleOfficerToolsSection(false);
       resizeMapCanvas();
       initMapInteractions();
 

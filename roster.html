@@ -613,8 +613,21 @@
 
       const filtered = allPlayersList.filter(p => {
         const pAlliance = p.alliance || 'Основа';
-        if (!currentOfficer.isOwner && pAlliance !== myAlliance) return false;
-        if (currentOfficer.isOwner && activeAllianceFilter !== 'ALL' && pAlliance !== activeAllianceFilter) return false;
+        const pRole = String(p.role || 'Боец').trim();
+
+        // Жёсткая защита: Владельца и самого себя нельзя деактивировать никому
+        if (pRole === 'Владелец') return false;
+        const isSelf = (currentOfficer.playerId && p.playerId && String(p.playerId) === String(currentOfficer.playerId)) ||
+                       (String(p.nick || '').trim().toLowerCase() === String(currentOfficer.nick || '').trim().toLowerCase());
+        if (isSelf) return false;
+
+        // Офицер может управлять статусом только обычных бойцов своего альянса
+        if (!currentOfficer.isOwner) {
+          if (pAlliance !== myAlliance) return false;
+          if (pRole === 'Офицер') return false;
+        } else if (activeAllianceFilter !== 'ALL' && pAlliance !== activeAllianceFilter) {
+          return false;
+        }
 
         if (q) {
           const normNick = String(p.nick || '').toLowerCase().replace(/ё/g, 'е');
