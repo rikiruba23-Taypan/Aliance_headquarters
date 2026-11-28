@@ -159,6 +159,16 @@
           <i class="fa-solid fa-user-lock"></i> Деактивация / Статус игрока
         </h3>
         <div class="space-y-2.5 text-xs">
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-500 text-[11px] pointer-events-none"></i>
+            <input id="deactivateSearchInput" type="text" autocomplete="off" oninput="populateDeactivateDropdown()"
+              placeholder="Поиск по нику или ID..."
+              class="w-full bg-slate-900 border border-slate-700 focus:border-rose-400 rounded-xl pl-8 pr-7 py-2 text-white placeholder-slate-500 focus:outline-none" />
+            <button id="deactivateSearchClearBtn" type="button" onclick="clearDeactivateSearch()" title="Очистить поиск"
+              class="hidden absolute right-2.5 text-slate-400 hover:text-rose-400 text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
           <select id="deactivateSelectPlayer" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
             <option value="">— Выберите игрока из списка —</option>
           </select>
@@ -573,9 +583,75 @@
       if (isActivity) renderActivityLeaderboard();
     }
 
-    function populateOfficerDropdowns() {
+    function clearDeactivateSearch() {
+      const inp = document.getElementById('deactivateSearchInput');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      populateDeactivateDropdown();
+    }
+
+    function populateDeactivateDropdown() {
       const deactSel = document.getElementById('deactivateSelectPlayer');
+      const searchInp = document.getElementById('deactivateSearchInput');
+      const clearBtn = document.getElementById('deactivateSearchClearBtn');
+      if (!deactSel) return;
+
+      const rawQ = (searchInp ? searchInp.value : '').trim();
+      const q = rawQ.toLowerCase().replace(/ё/g, 'е');
+      if (clearBtn) clearBtn.classList.toggle('hidden', rawQ.length === 0);
+
+      // Разграничение доступа: Боец — никого, Офицер — только свой альянс, Владелец — всех
+      if (!currentOfficer || (!currentOfficer.isOwner && !currentOfficer.isOfficer)) {
+        deactSel.innerHTML = '<option value="">— Нет доступа —</option>';
+        return;
+      }
+
+      const prevSelected = deactSel.value;
+      const myAlliance = currentOfficer.alliance || 'Основа';
+
+      const filtered = allPlayersList.filter(p => {
+        const pAlliance = p.alliance || 'Основа';
+        if (!currentOfficer.isOwner && pAlliance !== myAlliance) return false;
+        if (currentOfficer.isOwner && activeAllianceFilter !== 'ALL' && pAlliance !== activeAllianceFilter) return false;
+
+        if (q) {
+          const normNick = String(p.nick || '').toLowerCase().replace(/ё/g, 'е');
+          const normId = String(p.playerId || '').toLowerCase();
+          if (!normNick.includes(q) && !normId.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const optionsHtml = filtered.map(p => {
+        const keyVal = p.playerId ? `ID:${p.playerId}` : `NICK:${p.nick}`;
+        return `<option value="${keyVal}">${p.nick} [${p.alliance || 'Основа'} • ${p.role || 'Боец'} • ${p.status || 'Активен'}]</option>`;
+      }).join('');
+
+      const scopeLabel = !currentOfficer.isOwner
+        ? myAlliance
+        : (activeAllianceFilter === 'ALL' ? 'Все' : activeAllianceFilter);
+
+      const headerOpt = filtered.length === 0
+        ? '<option value="">— Игроки не найдены —</option>'
+        : `<option value="">— Выберите игрока (${scopeLabel}: ${filtered.length}) —</option>`;
+
+      deactSel.innerHTML = headerOpt + optionsHtml;
+
+      // Если по поиску остался ровно 1 игрок — сразу выбираем его
+      if (q && filtered.length === 1) {
+        const only = filtered[0];
+        deactSel.value = only.playerId ? `ID:${only.playerId}` : `NICK:${only.nick}`;
+      } else if (prevSelected && Array.from(deactSel.options).some(o => o.value === prevSelected)) {
+        deactSel.value = prevSelected;
+      }
+    }
+
+    function populateOfficerDropdowns() {
       const msgSel = document.getElementById('messageSelectPlayer');
+
+      populateDeactivateDropdown();
 
       const filtered = allPlayersList.filter(p =>
         activeAllianceFilter === 'ALL' || (p.alliance || 'Основа') === activeAllianceFilter
@@ -585,8 +661,6 @@
         const keyVal = p.playerId ? `ID:${p.playerId}` : `NICK:${p.nick}`;
         return `<option value="${keyVal}">${p.nick} [${p.alliance || 'Основа'} • ${p.role || 'Боец'} • ${p.status || 'Активен'}]</option>`;
       }).join('');
-
-      deactSel.innerHTML = '<option value="">— Выберите игрока (' + (activeAllianceFilter === 'ALL' ? 'Все' : activeAllianceFilter) + ') —</option>' + playerOptionsHtml;
 
       let massOptions = '';
       if (currentOfficer && currentOfficer.isOwner) {

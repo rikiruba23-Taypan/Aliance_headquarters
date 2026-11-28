@@ -2,8 +2,8 @@
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Альянс «Гармония» — Карта Штата 1200×1200 (Whiteout Survival)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Альянс «Гармония» — Карта государства 98</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -264,61 +264,69 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Тонкий скроллбар для панели областей */
+    /* Тонкий скроллбар и скрытый скроллбар для мобильных лент */
+    html, body { height: 100%; height: 100dvh; overscroll-behavior: none; }
     .thin-scroll::-webkit-scrollbar { height: 4px; width: 4px; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 99px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="h-screen flex flex-col bg-slate-950 text-slate-100">
+<body class="h-[100dvh] flex flex-col bg-slate-950 text-slate-100 overflow-hidden">
 
   <!-- ==================== ВЕРХНЯЯ ПАНЕЛЬ ==================== -->
-  <header class="shrink-0 z-30 bg-slate-925/95 backdrop-blur-md border-b border-slate-800 px-3 py-2 space-y-1.5">
-    <!-- Строка 1: Навигация, Альянс, Быстрые области, Переход X:Y и Облако -->
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <a id="backNavLink" href="index.html" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-sky-300 flex items-center gap-1.5 transition">
+  <header class="shrink-0 z-30 bg-slate-925/95 backdrop-blur-md border-b border-slate-800 px-2.5 sm:px-3 py-1.5 sm:py-2 space-y-1.5">
+    <!-- Строка 1: Навигация, Мобильная панель, Альянс, Переход X:Y и Облако -->
+    <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <a id="backNavLink" href="index.html" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-sky-300 flex items-center gap-1.5 transition">
           <i class="fa-solid fa-arrow-left"></i><span id="backNavText" class="hidden sm:inline">Назад</span>
         </a>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-sm text-white">🗺️ КАРТА ШТАТА 1200×1200</span>
+        <button type="button" id="mobileSidebarBtn" onclick="toggleMobileSidebar()"
+          class="lg:hidden shrink-0 px-2.5 py-1.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-400/60 text-xs font-bold text-sky-200 flex items-center gap-1.5 transition"
+          title="Открыть список игроков и инструменты">
+          <i class="fa-solid fa-bars"></i><span>Панель</span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-extrabold text-xs sm:text-sm text-white whitespace-nowrap">🗺️ КАРТА <span class="hidden sm:inline">ШТАТА 1200×1200</span></span>
             <span id="userRoleBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Загрузка...</span>
             <span id="readOnlyNoticeBadge" class="hidden text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">👁️ Просмотр</span>
           </div>
-          <div class="text-[10px] text-slate-400" id="headerUserNick">Авторизация...</div>
+          <div class="hidden sm:block text-[10px] text-slate-400 truncate" id="headerUserNick">Авторизация...</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      <div class="flex items-center gap-1.5 text-xs overflow-x-auto no-scrollbar max-w-full">
         <!-- Переключатель Альянса -->
-        <div id="allianceSwitcherWrap" class="flex items-center bg-slate-900 p-0.5 rounded-xl border border-slate-800">
-          <button type="button" id="mFilterMain" onclick="switchAlliance('Основа')" class="pill-btn active px-2.5 py-1 rounded-lg font-semibold text-slate-300 transition">Основа</button>
-          <button type="button" id="mFilterAcad" onclick="switchAlliance('Академия')" class="pill-btn px-2.5 py-1 rounded-lg font-semibold text-slate-300 transition">Академия</button>
+        <div id="allianceSwitcherWrap" class="shrink-0 flex items-center bg-slate-900 p-0.5 rounded-xl border border-slate-800">
+          <button type="button" id="mFilterMain" onclick="switchAlliance('Основа')" class="pill-btn active px-2 sm:px-2.5 py-1 rounded-lg font-semibold text-slate-300 transition">Основа</button>
+          <button type="button" id="mFilterAcad" onclick="switchAlliance('Академия')" class="pill-btn px-2 sm:px-2.5 py-1 rounded-lg font-semibold text-slate-300 transition">Академия</button>
         </div>
 
         <!-- Быстрый переход по координатам X:Y -->
-        <form onsubmit="event.preventDefault(); jumpToInputCoords();" class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-xl px-2 py-1">
+        <form onsubmit="event.preventDefault(); jumpToInputCoords();" class="shrink-0 flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-xl px-1.5 sm:px-2 py-1">
           <span class="text-[10px] font-mono text-slate-400">X</span>
-          <input id="quickJumpX" type="number" min="0" max="1199" placeholder="754" class="w-12 bg-slate-950 border border-slate-800 rounded px-1 py-0.5 text-[11px] font-mono text-white text-center focus:outline-none focus:border-sky-500" />
+          <input id="quickJumpX" type="number" min="0" max="1199" placeholder="754" class="w-11 sm:w-12 bg-slate-950 border border-slate-800 rounded px-1 py-0.5 text-[11px] font-mono text-white text-center focus:outline-none focus:border-sky-500" />
           <span class="text-[10px] font-mono text-slate-400">Y</span>
-          <input id="quickJumpY" type="number" min="0" max="1199" placeholder="443" class="w-12 bg-slate-950 border border-slate-800 rounded px-1 py-0.5 text-[11px] font-mono text-white text-center focus:outline-none focus:border-sky-500" />
+          <input id="quickJumpY" type="number" min="0" max="1199" placeholder="443" class="w-11 sm:w-12 bg-slate-950 border border-slate-800 rounded px-1 py-0.5 text-[11px] font-mono text-white text-center focus:outline-none focus:border-sky-500" />
           <button type="submit" class="px-2 py-0.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold transition" title="Перелететь к координатам">
             <i class="fa-solid fa-location-crosshairs"></i>
           </button>
         </form>
 
         <!-- Статус облака -->
-        <div id="cloudSaveBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-400">
+        <div id="cloudSaveBadge" class="shrink-0 flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-400">
           <i id="cloudSaveIcon" class="fa-solid fa-circle-check"></i>
-          <span id="cloudSaveText">Готово</span>
+          <span id="cloudSaveText" class="hidden sm:inline">Готово</span>
         </div>
       </div>
     </div>
 
-    <!-- Строка 2: Кнопки быстрого перемещения к областям (с добавлением своих) + Инструменты -->
-    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-[11px]">
+    <!-- Строка 2: Быстрые области + Инструменты (на мобильном свайп в 1 строку без раздувания шапки) -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5 pt-1 border-t border-slate-800/80 text-[11px]">
       <!-- Быстрые области карты -->
-      <div class="flex items-center gap-1.5 min-w-0 max-w-full overflow-x-auto thin-scroll pb-0.5">
+      <div class="flex items-center gap-1.5 min-w-0 max-w-full overflow-x-auto no-scrollbar">
         <span class="text-[10px] font-mono uppercase text-slate-500 shrink-0">Области:</span>
         <div id="bookmarksBar" class="flex items-center gap-1 shrink-0"></div>
         <button type="button" onclick="openBookmarkModal()" class="officer-only hidden shrink-0 px-2 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 font-bold transition flex items-center gap-1" title="Сохранить текущую область или координаты как кнопку быстрого перехода">
@@ -327,50 +335,64 @@
       </div>
 
       <!-- Режимы и действия -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <select id="lineOverlaySelect" onchange="onLineOverlayChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-amber-300 font-semibold max-w-[205px]">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar lg:flex-wrap">
+        <select id="lineOverlaySelect" onchange="onLineOverlayChange()" class="shrink-0 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-amber-300 font-semibold max-w-[180px] sm:max-w-[205px]">
           <option value="none">📏 Линии и марш: выкл</option>
         </select>
 
-        <button type="button" id="territoryToggleBtn" onclick="toggleTerritoryOverlay()" class="toggle-chip px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold transition" title="Показать зону покрытия Стягов (7×7) и Штаба (15×15)">
-          🛡️ Территория
-        </button>
-
-        <button type="button" id="findMyCityBtn" onclick="focusMyCity()" class="hidden px-2 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-300 font-bold transition">
+        <button type="button" id="findMyCityBtn" onclick="focusMyCity()" class="hidden shrink-0 px-2 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-300 font-bold transition whitespace-nowrap">
           📍 Мой город
         </button>
 
-        <button type="button" id="undoBtn" onclick="undoLastAction()" disabled class="officer-only hidden px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-slate-700 text-slate-200 font-semibold transition" title="Отменить последнее действие (Ctrl+Z)">
+        <button type="button" id="territoryToggleBtn" onclick="toggleTerritoryOverlay()" class="toggle-chip shrink-0 px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold transition whitespace-nowrap" title="Показать зону покрытия Стягов (7×7) и Штаба (15×15)">
+          🛡️ Территория
+        </button>
+
+        <button type="button" id="undoBtn" onclick="undoLastAction()" disabled class="officer-only hidden shrink-0 px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-slate-700 text-slate-200 font-semibold transition whitespace-nowrap" title="Отменить последнее действие (Ctrl+Z)">
           <i class="fa-solid fa-rotate-left mr-1"></i>Отмена
         </button>
 
-        <button type="button" id="autoPlaceBtn" onclick="openAutoPlaceModal()" class="officer-only hidden px-2 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-500/40 text-indigo-200 font-bold transition" title="Автоматически расставить игроков вокруг объекта">
+        <button type="button" id="autoPlaceBtn" onclick="openAutoPlaceModal()" class="officer-only hidden shrink-0 px-2 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-500/40 text-indigo-200 font-bold transition whitespace-nowrap" title="Автоматически расставить игроков вокруг объекта">
           ✨ Авто
         </button>
 
-        <button type="button" id="syncBearBtn" onclick="openSyncBearModal()" class="officer-only hidden px-2 py-1 rounded-lg bg-amber-950/80 hover:bg-amber-900 border border-amber-500/40 text-amber-200 font-bold transition" title="Передать рассчитанные линии Л1–Л5 в планировщик Медведя">
+        <button type="button" id="syncBearBtn" onclick="openSyncBearModal()" class="officer-only hidden shrink-0 px-2 py-1 rounded-lg bg-amber-950/80 hover:bg-amber-900 border border-amber-500/40 text-amber-200 font-bold transition whitespace-nowrap" title="Передать рассчитанные линии Л1–Л5 в планировщик Медведя">
           🐻 → Медведь
         </button>
 
-        <button type="button" id="batchNotifyBtn" onclick="openBatchNotifyModal()" class="officer-only hidden px-2 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 font-bold transition" title="Оповестить всех игроков, чьи топки были сдвинуты">
+        <button type="button" id="batchNotifyBtn" onclick="openBatchNotifyModal()" class="officer-only hidden shrink-0 px-2 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 font-bold transition whitespace-nowrap" title="Оповестить всех игроков, чьи топки были сдвинуты">
           📢 Переезды (<span id="batchNotifyCount">0</span>)
         </button>
 
-        <button type="button" id="themeToggleBtn" onclick="toggleMapTheme()" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">
+        <button type="button" id="themeToggleBtn" onclick="toggleMapTheme()" class="shrink-0 px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition whitespace-nowrap">
           ❄️ Тундра
         </button>
 
-        <button type="button" onclick="exportMapPng()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold shadow transition flex items-center gap-1" title="Скачать видимую область карты в PNG (2× чёткость)">
+        <button type="button" onclick="exportMapPng()" class="shrink-0 px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold shadow transition flex items-center gap-1 whitespace-nowrap" title="Скачать видимую область карты в PNG (2× чёткость)">
           <i class="fa-solid fa-camera"></i><span>PNG</span>
         </button>
       </div>
     </div>
   </header>
   <!-- ==================== РАБОЧАЯ ОБЛАСТЬ ==================== -->
-  <div class="flex-1 flex min-h-0">
+  <div class="relative flex-1 flex min-h-0 overflow-hidden">
 
-    <!-- ЛЕВАЯ ПАНЕЛЬ: ИНСТРУМЕНТЫ И СПИСОК ИГРОКОВ -->
-    <aside id="leftSidebar" class="w-72 sm:w-80 shrink-0 bg-slate-925 border-r border-slate-800 flex flex-col min-h-0 z-20">
+    <!-- Затемнение фона при открытой мобильной шторке -->
+    <div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="hidden fixed inset-0 z-30 bg-slate-950/70 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- ЛЕВАЯ ПАНЕЛЬ: ИНСТРУМЕНТЫ И СПИСОК ИГРОКОВ (на мобильном — выдвижная шторка) -->
+    <aside id="leftSidebar" class="fixed inset-y-0 left-0 z-40 w-[86vw] max-w-xs -translate-x-full transition-transform duration-200 ease-out lg:static lg:translate-x-0 lg:w-80 lg:z-20 shrink-0 bg-slate-925 border-r border-slate-800 flex flex-col min-h-0 shadow-2xl lg:shadow-none">
+
+      <!-- Шапка мобильной шторки -->
+      <div class="lg:hidden flex items-center justify-between px-3 py-2.5 border-b border-slate-800 bg-slate-900/95 shrink-0">
+        <span class="font-extrabold text-xs text-white flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-sky-400"></i>
+          <span>Игроки и инструменты</span>
+        </span>
+        <button type="button" onclick="closeMobileSidebar()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1">
+          <i class="fa-solid fa-xmark"></i><span>Закрыть</span>
+        </button>
+      </div>
 
       <!-- Панель инструментов (видна только Офицерам и Владельцу) -->
       <div class="officer-only hidden p-3 border-b border-slate-800 space-y-2 max-h-[44vh] overflow-y-auto thin-scroll">
@@ -545,13 +567,13 @@
       </div>
 
       <!-- Подсказка активного режима -->
-      <div id="modeHintBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-2xl bg-slate-950/92 border border-sky-500/60 text-xs font-semibold text-white shadow-2xl flex items-center gap-3">
-        <span id="modeHintText">Выберите свободную клетку на карте</span>
-        <button type="button" onclick="cancelActiveTool()" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-rose-700 text-[11px] text-slate-200">Отмена (Esc)</button>
+      <div id="modeHintBanner" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-16px)] px-3 sm:px-4 py-2 rounded-2xl bg-slate-950/92 border border-sky-500/60 text-[11px] sm:text-xs font-semibold text-white shadow-2xl flex items-center gap-2 sm:gap-3">
+        <span id="modeHintText" class="truncate">Выберите свободную клетку на карте</span>
+        <button type="button" onclick="cancelActiveTool()" class="shrink-0 px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-rose-700 text-[11px] text-slate-200">Отмена</button>
       </div>
 
       <!-- Плашка подтверждения обмена двух топок (Swap) -->
-      <div id="swapConfirmBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 rounded-2xl bg-slate-950/96 border-2 border-amber-400 text-xs text-white shadow-2xl flex flex-wrap items-center gap-3">
+      <div id="swapConfirmBanner" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-30 max-w-[calc(100vw-16px)] px-3 sm:px-4 py-2.5 rounded-2xl bg-slate-950/96 border-2 border-amber-400 text-xs text-white shadow-2xl flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         <div class="flex items-center gap-2">
           <span class="text-base">⇄</span>
           <span id="swapConfirmText" class="font-bold text-amber-200">Обменять местами?</span>
@@ -567,13 +589,13 @@
       </div>
 
       <!-- Инфо-карточка выбранного объекта -->
-      <div id="selectedInfoCard" class="hidden absolute bottom-4 left-4 z-20 w-80 rounded-2xl bg-slate-950/94 backdrop-blur-md border border-slate-700 p-3.5 shadow-2xl text-xs space-y-2.5">
+      <div id="selectedInfoCard" class="hidden absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-auto z-30 sm:w-80 rounded-2xl bg-slate-950/95 backdrop-blur-md border border-slate-700 p-3 sm:p-3.5 shadow-2xl text-xs space-y-2.5">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <div id="selCardTitle" class="font-extrabold text-sm text-white truncate">—</div>
             <div id="selCardSub" class="text-[11px] font-mono text-slate-400 mt-0.5">—</div>
           </div>
-          <button type="button" onclick="deselectEntity()" class="text-slate-400 hover:text-white shrink-0"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" onclick="deselectEntity()" class="text-slate-400 hover:text-white shrink-0 p-1"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
         <!-- Выбор цветного ореола роли (только для топок игроков и только офицерам) -->
@@ -600,14 +622,14 @@
       </div>
 
       <!-- Кнопки масштаба и реальных координат под курсором -->
-      <div class="absolute bottom-4 right-4 z-20 flex flex-col items-end gap-2">
-        <div id="coordDisplay" class="px-3 py-1 rounded-xl bg-slate-950/90 border border-slate-700 font-mono text-[11px] text-sky-300 shadow-lg">
+      <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex flex-col items-end gap-1.5 sm:gap-2">
+        <div id="coordDisplay" class="px-2.5 sm:px-3 py-1 rounded-xl bg-slate-950/90 border border-slate-700 font-mono text-[10px] sm:text-[11px] text-sky-300 shadow-lg">
           X:754 Y:443
         </div>
         <div class="flex items-center gap-1 bg-slate-950/90 border border-slate-700 p-1 rounded-2xl shadow-xl">
-          <button type="button" onclick="zoomMap(1.18)" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold" title="Приблизить">+</button>
-          <button type="button" onclick="zoomMap(0.85)" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold" title="Отдалить">−</button>
-          <button type="button" onclick="focusActiveBookmark()" class="px-2.5 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 text-xs font-bold" title="К центру текущей области">Центр</button>
+          <button type="button" onclick="zoomMap(1.18)" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base sm:text-sm" title="Приблизить">+</button>
+          <button type="button" onclick="zoomMap(0.85)" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base sm:text-sm" title="Отдалить">−</button>
+          <button type="button" onclick="focusActiveBookmark()" class="px-2.5 h-9 sm:h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 text-xs font-bold" title="К центру текущей области">Центр</button>
         </div>
       </div>
     </main>
@@ -1384,18 +1406,44 @@
       document.getElementById('coordDisplay').textContent = `X:${Math.round(cx)} Y:${Math.round(cy)}`;
     }
 
+    function openMobileSidebar() {
+      const sb = document.getElementById('leftSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (sb) sb.classList.remove('-translate-x-full');
+      if (bd) bd.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      const sb = document.getElementById('leftSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (sb) sb.classList.add('-translate-x-full');
+      if (bd) bd.classList.add('hidden');
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('leftSidebar');
+      if (!sb) return;
+      if (sb.classList.contains('-translate-x-full')) openMobileSidebar();
+      else closeMobileSidebar();
+    }
+
+    function getResponsiveScale(baseScale) {
+      const s = baseScale || 0.78;
+      return window.innerWidth < 640 ? Math.max(0.42, Number((s * 0.72).toFixed(2))) : s;
+    }
+
     function flyToBookmark(bmId) {
       const bm = mapBookmarks.find(b => b.id === bmId);
       if (!bm) return;
       activeBookmarkId = bm.id;
       renderBookmarksBar();
-      flyToCoords(bm.x, bm.y, bm.scale || 0.78);
+      flyToCoords(bm.x, bm.y, getResponsiveScale(bm.scale || 0.78));
     }
 
     function focusActiveBookmark() {
       const bm = mapBookmarks.find(b => b.id === activeBookmarkId) || mapBookmarks[0];
-      if (bm) flyToCoords(bm.x, bm.y, bm.scale || 0.78);
-      else flyToCoords(755, 444, 0.78);
+      if (bm) flyToCoords(bm.x, bm.y, getResponsiveScale(bm.scale || 0.78));
+      else flyToCoords(755, 444, getResponsiveScale(0.78));
     }
 
     function jumpToInputCoords() {
@@ -1964,7 +2012,7 @@
         : '';
 
       return `
-        <div class="entity-floating-bar" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+        <div class="entity-floating-bar" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="event.stopPropagation()">
           ${msgBtn}
           <button type="button" onclick="openMoveCoordsModal('${safeId}')" title="Переместить по точным координатам X:Y"
             class="px-2 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold flex items-center gap-1 transition">
@@ -2314,6 +2362,10 @@
 
       const zoneBox = document.getElementById('zoneSelectorBox');
       if (zoneBox) zoneBox.classList.toggle('hidden', tool !== 'zone');
+
+      if (tool !== 'pan' && window.innerWidth < 1024) {
+        closeMobileSidebar();
+      }
 
       updateToolSubHint();
       scheduleMapRender();
@@ -3432,6 +3484,7 @@
         renderEntities(true);
         scheduleMapRender();
         showSelectedCard(existing);
+        if (window.innerWidth < 1024) closeMobileSidebar();
       } else if (!isReadOnly) {
         deselectEntity();
         setTool('city', pKey, null);
@@ -4158,19 +4211,104 @@
       setTimeout(() => el.classList.add('opacity-0'), 2400);
     }
 
-    // ==================== СОБЫТИЯ МЫШИ, КЛАВИАТУРЫ И ЗАПУСК ====================
+    // ==================== СОБЫТИЯ МЫШИ, ТАЧ-ЖЕСТОВ, КЛАВИАТУРЫ И ЗАПУСК ====================
+    function extractEntityIdFromTarget(target) {
+      const entEl = target && target.closest ? target.closest('.map-entity') : null;
+      if (!entEl) return null;
+      const m = (entEl.getAttribute('onmousedown') || '').match(/onEntityMouseDown\(event,\s*'([^']+)'\)/);
+      return m ? m[1] : null;
+    }
+
+    function updateDraggingEntityPosition(clientX, clientY, rect) {
+      if (!draggingItem || isReadOnly) return;
+      const dist = Math.hypot(clientX - draggingItem.startMx, clientY - draggingItem.startMy);
+      const item = mapItems.find(x => x.id === draggingItem.id);
+      if (!item) { draggingItem = null; return; }
+
+      const wasMoved = draggingItem.hasMoved;
+      if (dist > 6) draggingItem.hasMoved = true;
+
+      if (draggingItem.hasMoved) {
+        const wPt = screenToWorld(clientX - rect.left, clientY - rect.top);
+        const t = worldToTileFloat(wPt.wx, wPt.wy);
+        const nx = Math.max(0, Math.min(WORLD_GRID - item.size, Math.floor(t.x - (item.size - 1) / 2)));
+        const ny = Math.max(0, Math.min(WORLD_GRID - item.size, Math.floor(t.y - (item.size - 1) / 2)));
+
+        const dragForbidden = hasFootprintInCastleNoMoveZone(nx, ny, item.size, item.type);
+        document.getElementById('coordDisplay').textContent = dragForbidden
+          ? `⛔ Запретная зона: X:${nx} Y:${ny}`
+          : `Перенос: X:${nx} Y:${ny}`;
+
+        if (!wasMoved || nx !== draggingItem.curX || ny !== draggingItem.curY) {
+          draggingItem.curX = nx;
+          draggingItem.curY = ny;
+          item.x = nx;
+          item.y = ny;
+          renderEntities(true);
+          scheduleMapRender();
+        }
+      }
+    }
+
+    function finishEntityDrag() {
+      if (!draggingItem) return;
+      const drag = draggingItem;
+      draggingItem = null;
+      const item = mapItems.find(x => x.id === drag.id);
+
+      if (item) {
+        if (drag.hasMoved) {
+          if (canPlaceFootprint(drag.curX, drag.curY, item.size, item.id, item.type)) {
+            item.x = drag.origX;
+            item.y = drag.origY;
+            pushUndoState();
+            item.x = drag.curX;
+            item.y = drag.curY;
+
+            if (item.type === 'city') recordCityMove(item, drag.origX, drag.origY);
+            refreshLineOverlayOptions();
+            scheduleCloudSave();
+            renderPlayersSidebar();
+          } else {
+            const hitForbidden = hasFootprintInCastleNoMoveZone(drag.curX, drag.curY, item.size, item.type);
+            const swapTarget = (!hitForbidden && item.type === 'city')
+              ? findSingleSwapCandidate(drag.curX, drag.curY, item.size, item.id)
+              : null;
+
+            item.x = drag.origX;
+            item.y = drag.origY;
+
+            if (swapTarget) {
+              showPendingSwap(item, swapTarget, drag.origX, drag.origY);
+            } else {
+              showToast(hitForbidden
+                ? '⛔ Нельзя переместить в запретную зону у Замка — объект возвращён!'
+                : 'Клетки заняты — объект возвращён на место!');
+            }
+          }
+        }
+        selectedItemId = item.id;
+        renderEntities(true);
+        scheduleMapRender();
+        showSelectedCard(item);
+      }
+    }
+
     function initMapInteractions() {
       const vp = document.getElementById('mapViewport');
+      const uiSkipSelector = '#selectedInfoCard, #modeHintBanner, #swapConfirmBanner, .entity-floating-bar, button, select, input';
 
       window.addEventListener('resize', resizeMapCanvas);
+      window.addEventListener('orientationchange', () => setTimeout(resizeMapCanvas, 150));
 
       vp.addEventListener('contextmenu', e => {
         e.preventDefault();
         if (activeTool !== 'pan') cancelActiveTool();
       });
 
+      // ---------- МЫШЬ (ПК) ----------
       vp.addEventListener('mousedown', e => {
-        if (e.target.closest('#selectedInfoCard, #modeHintBanner, #swapConfirmBanner, .entity-floating-bar, button, select, input')) return;
+        if (e.target.closest(uiSkipSelector)) return;
 
         if (e.button === 2 || e.button === 1 || (e.button === 0 && (activeTool === 'pan' || isReadOnly))) {
           isPanning = true;
@@ -4195,39 +4333,11 @@
       window.addEventListener('mousemove', e => {
         const rect = vp.getBoundingClientRect();
 
-        // 1. Перетаскивание объекта зажатой ЛКМ
         if (draggingItem && !isReadOnly) {
-          const dist = Math.hypot(e.clientX - draggingItem.startMx, e.clientY - draggingItem.startMy);
-          const item = mapItems.find(x => x.id === draggingItem.id);
-          if (!item) { draggingItem = null; return; }
-
-          const wasMoved = draggingItem.hasMoved;
-          if (dist > 5) draggingItem.hasMoved = true;
-
-          if (draggingItem.hasMoved) {
-            const wPt = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
-            const t = worldToTileFloat(wPt.wx, wPt.wy);
-            const nx = Math.max(0, Math.min(WORLD_GRID - item.size, Math.floor(t.x - (item.size - 1) / 2)));
-            const ny = Math.max(0, Math.min(WORLD_GRID - item.size, Math.floor(t.y - (item.size - 1) / 2)));
-
-            const dragForbidden = hasFootprintInCastleNoMoveZone(nx, ny, item.size, item.type);
-            document.getElementById('coordDisplay').textContent = dragForbidden
-              ? `⛔ Запретная зона: X:${nx} Y:${ny}`
-              : `Перенос: X:${nx} Y:${ny}`;
-
-            if (!wasMoved || nx !== draggingItem.curX || ny !== draggingItem.curY) {
-              draggingItem.curX = nx;
-              draggingItem.curY = ny;
-              item.x = nx;
-              item.y = ny;
-              renderEntities(true);
-              scheduleMapRender();
-            }
-          }
+          updateDraggingEntityPosition(e.clientX, e.clientY, rect);
           return;
         }
 
-        // 2. Панорамирование карты 1200×1200
         if (isPanning) {
           if (Math.hypot(e.clientX - panStart.mx, e.clientY - panStart.my) > 4) panStart.moved = true;
           cam.x = panStart.cx + (e.clientX - panStart.mx);
@@ -4261,46 +4371,7 @@
 
       window.addEventListener('mouseup', () => {
         if (draggingItem) {
-          const drag = draggingItem;
-          draggingItem = null;
-          const item = mapItems.find(x => x.id === drag.id);
-
-          if (item) {
-            if (drag.hasMoved) {
-              if (canPlaceFootprint(drag.curX, drag.curY, item.size, item.id, item.type)) {
-                item.x = drag.origX;
-                item.y = drag.origY;
-                pushUndoState();
-                item.x = drag.curX;
-                item.y = drag.curY;
-
-                if (item.type === 'city') recordCityMove(item, drag.origX, drag.origY);
-                refreshLineOverlayOptions();
-                scheduleCloudSave();
-                renderPlayersSidebar();
-              } else {
-                const hitForbidden = hasFootprintInCastleNoMoveZone(drag.curX, drag.curY, item.size, item.type);
-                const swapTarget = (!hitForbidden && item.type === 'city')
-                  ? findSingleSwapCandidate(drag.curX, drag.curY, item.size, item.id)
-                  : null;
-
-                item.x = drag.origX;
-                item.y = drag.origY;
-
-                if (swapTarget) {
-                  showPendingSwap(item, swapTarget, drag.origX, drag.origY);
-                } else {
-                  showToast(hitForbidden
-                    ? '⛔ Нельзя переместить в запретную зону у Замка — объект возвращён!'
-                    : 'Клетки заняты — объект возвращён на место!');
-                }
-              }
-            }
-            selectedItemId = item.id;
-            renderEntities(true);
-            scheduleMapRender();
-            showSelectedCard(item);
-          }
+          finishEntityDrag();
           return;
         }
 
@@ -4312,6 +4383,199 @@
           }
         }
       });
+
+      // ---------- СЕНСОРНОЕ УПРАВЛЕНИЕ (МОБИЛЬНЫЕ И ПЛАНШЕТЫ) ----------
+      const touchState = {
+        mode: 'none', // 'pan' | 'pinch' | 'drag'
+        startX: 0,
+        startY: 0,
+        cx: 0,
+        cy: 0,
+        moved: false,
+        tappedEntityId: null,
+        pinchDist: 1,
+        pinchScale: 1,
+        pinchWorldX: 0,
+        pinchWorldY: 0
+      };
+
+      const startPinch = (touches) => {
+        if (draggingItem) {
+          const item = mapItems.find(x => x.id === draggingItem.id);
+          if (item) { item.x = draggingItem.origX; item.y = draggingItem.origY; }
+          draggingItem = null;
+          renderEntities(true);
+        }
+        const rect = vp.getBoundingClientRect();
+        const t1 = touches[0], t2 = touches[1];
+        const midX = (t1.clientX + t2.clientX) / 2 - rect.left;
+        const midY = (t1.clientY + t2.clientY) / 2 - rect.top;
+        touchState.mode = 'pinch';
+        touchState.moved = true;
+        touchState.pinchDist = Math.max(10, Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY));
+        touchState.pinchScale = cam.scale;
+        touchState.pinchWorldX = (midX - cam.x) / cam.scale;
+        touchState.pinchWorldY = (midY - cam.y) / cam.scale;
+      };
+
+      vp.addEventListener('touchstart', e => {
+        if (e.target.closest(uiSkipSelector)) return;
+        e.preventDefault();
+
+        if (e.touches.length >= 2) {
+          startPinch(e.touches);
+          return;
+        }
+
+        const t = e.touches[0];
+        const tappedId = extractEntityIdFromTarget(e.target);
+
+        // Офицер может перетаскивать пальцем уже выбранный объект (случайно чужую топку при скролле не сдвинет)
+        if (!isReadOnly && activeTool === 'pan' && tappedId && tappedId === selectedItemId) {
+          const item = mapItems.find(x => x.id === tappedId);
+          if (item) {
+            cancelPendingSwap();
+            touchState.mode = 'drag';
+            touchState.moved = false;
+            touchState.tappedEntityId = tappedId;
+            draggingItem = {
+              id: tappedId,
+              startMx: t.clientX,
+              startMy: t.clientY,
+              origX: item.x,
+              origY: item.y,
+              curX: item.x,
+              curY: item.y,
+              hasMoved: false
+            };
+            return;
+          }
+        }
+
+        touchState.mode = 'pan';
+        touchState.startX = t.clientX;
+        touchState.startY = t.clientY;
+        touchState.cx = cam.x;
+        touchState.cy = cam.y;
+        touchState.moved = false;
+        touchState.tappedEntityId = tappedId;
+      }, { passive: false });
+
+      vp.addEventListener('touchmove', e => {
+        if (touchState.mode === 'none') return;
+        e.preventDefault();
+
+        if (e.touches.length >= 2) {
+          if (touchState.mode !== 'pinch') {
+            startPinch(e.touches);
+            return;
+          }
+          const rect = vp.getBoundingClientRect();
+          const t1 = e.touches[0], t2 = e.touches[1];
+          const midX = (t1.clientX + t2.clientX) / 2 - rect.left;
+          const midY = (t1.clientY + t2.clientY) / 2 - rect.top;
+          const dist = Math.max(10, Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY));
+          const nextScale = Math.max(0.28, Math.min(2.1, touchState.pinchScale * (dist / touchState.pinchDist)));
+
+          cam.scale = nextScale;
+          cam.x = midX - touchState.pinchWorldX * nextScale;
+          cam.y = midY - touchState.pinchWorldY * nextScale;
+          applyCamera();
+          return;
+        }
+
+        const t = e.touches[0];
+        if (touchState.mode === 'drag' && draggingItem && !isReadOnly) {
+          updateDraggingEntityPosition(t.clientX, t.clientY, vp.getBoundingClientRect());
+          return;
+        }
+
+        if (touchState.mode === 'pan') {
+          const dx = t.clientX - touchState.startX;
+          const dy = t.clientY - touchState.startY;
+          if (Math.hypot(dx, dy) > 6) touchState.moved = true;
+          cam.x = touchState.cx + dx;
+          cam.y = touchState.cy + dy;
+          applyCamera();
+        }
+      }, { passive: false });
+
+      const handleTouchEnd = e => {
+        if (touchState.mode === 'none') return;
+
+        // Если после щипка остался 1 палец — плавно переходим в панорамирование без скачка
+        if (e.touches.length === 1 && touchState.mode === 'pinch') {
+          const t = e.touches[0];
+          touchState.mode = 'pan';
+          touchState.startX = t.clientX;
+          touchState.startY = t.clientY;
+          touchState.cx = cam.x;
+          touchState.cy = cam.y;
+          touchState.moved = true;
+          touchState.tappedEntityId = null;
+          return;
+        }
+
+        if (e.touches.length > 0) return;
+
+        if (touchState.mode === 'drag' && draggingItem) {
+          finishEntityDrag();
+          touchState.mode = 'none';
+          return;
+        }
+
+        // Короткий тап (без сдвига)
+        if (touchState.mode === 'pan' && !touchState.moved) {
+          const rect = vp.getBoundingClientRect();
+          const wPt = screenToWorld(touchState.startX - rect.left, touchState.startY - rect.top);
+          const tile = worldToTileFloat(wPt.wx, wPt.wy);
+
+          if (tile.x >= 0 && tile.y >= 0 && tile.x < WORLD_GRID && tile.y < WORLD_GRID) {
+            const tx = Math.floor(tile.x), ty = Math.floor(tile.y);
+            const forbiddenMark = isCellInCastleNoMoveZone(tx, ty) ? ' • ⛔ Запретная зона' : '';
+            document.getElementById('coordDisplay').textContent = `X:${tx} Y:${ty}${forbiddenMark}`;
+          }
+
+          if (!isReadOnly && activeTool === 'erase') {
+            if (touchState.tappedEntityId) {
+              deleteEntityById(touchState.tappedEntityId);
+            } else {
+              const z = findZoneAtCell(Math.floor(tile.x), Math.floor(tile.y));
+              if (z) {
+                pushUndoState();
+                mapZones = mapZones.filter(item => item.id !== z.id);
+                scheduleMapRender();
+                scheduleCloudSave();
+                showToast(`Зона «${z.label}» удалена`);
+              }
+            }
+          } else if (!isReadOnly && activeTool !== 'pan') {
+            const size = activeTool === 'zone'
+              ? (Number(document.getElementById('zoneSizeSelect')?.value) || 6)
+              : (OBJECT_SIZES[activeTool] || 1);
+            hoverCell = {
+              x: Math.floor(tile.x - (size - 1) / 2),
+              y: Math.floor(tile.y - (size - 1) / 2)
+            };
+            placeAtHover();
+          } else if (touchState.tappedEntityId) {
+            const item = mapItems.find(x => x.id === touchState.tappedEntityId);
+            if (item) {
+              selectedItemId = item.id;
+              renderEntities(true);
+              scheduleMapRender();
+              showSelectedCard(item);
+            }
+          } else if (selectedItemId) {
+            deselectEntity();
+          }
+        }
+
+        touchState.mode = 'none';
+      };
+
+      vp.addEventListener('touchend', handleTouchEnd, { passive: false });
+      vp.addEventListener('touchcancel', handleTouchEnd, { passive: false });
 
       vp.addEventListener('wheel', e => {
         e.preventDefault();
@@ -4327,6 +4591,7 @@
           return;
         }
         if (e.key === 'Escape') {
+          closeMobileSidebar();
           closeMoveCoordsModal();
           closeBookmarkModal();
           closeMapMessageModal();
