@@ -621,10 +621,9 @@
                        (String(p.nick || '').trim().toLowerCase() === String(currentOfficer.nick || '').trim().toLowerCase());
         if (isSelf) return false;
 
-        // Офицер может управлять статусом только обычных бойцов своего альянса
+        // Офицер видит всех участников своего альянса (кроме Владельца и самого себя)
         if (!currentOfficer.isOwner) {
           if (pAlliance !== myAlliance) return false;
-          if (pRole === 'Офицер') return false;
         } else if (activeAllianceFilter !== 'ALL' && pAlliance !== activeAllianceFilter) {
           return false;
         }
