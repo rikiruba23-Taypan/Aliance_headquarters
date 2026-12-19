@@ -87,7 +87,10 @@
     }
     #floatingSaveToast.is-interactive {
       pointer-events: auto;
+      width: min(460px, calc(100vw - 24px));
+      flex-wrap: wrap;
     }
+    #floatingSaveText { overflow-wrap: anywhere; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white relative">
@@ -101,7 +104,7 @@
   <div id="floatingSaveToast" role="status" aria-live="polite"
     class="flex items-center gap-2.5 px-4 py-2 rounded-2xl border shadow-2xl backdrop-blur-xl text-xs font-mono bg-slate-950/95 border-emerald-500/40 text-emerald-300">
     <i id="floatingSaveIcon" class="fa-solid fa-circle-check shrink-0"></i>
-    <span id="floatingSaveText" class="truncate">Синхронизировано с базой</span>
+    <span id="floatingSaveText" class="min-w-0 break-words">Синхронизировано с базой</span>
     <button id="floatingRetryBtn" type="button" onclick="triggerAutoSave(true)"
       class="hidden shrink-0 ml-1 px-2.5 py-0.5 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 text-[11px] font-bold text-rose-100 transition">
       Повторить
@@ -155,6 +158,10 @@
           <span>Войти в Штаб Альянса</span>
         </button>
       </form>
+      <a href="demo/guest.html" style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #34757c;border-radius:12px;padding:12px;background:#0d3440;color:#aff9ed;font-weight:700;font-size:14px;">
+        <i class="fa-solid fa-compass"></i> Попробовать демоверсию
+      </a>
+      <p class="text-center text-xs text-slate-400 mt-2">Без регистрации · Учебный альянс</p>
     </div>
   </div>
 
@@ -355,12 +362,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-amber-300 mb-1">Вместимость сбора (Лидер)</label>
-                <input id="fieldRallyCap" type="number" min="0" step="100" oninput="triggerAutoSave()"
+                <input id="fieldRallyCap" type="number" min="0" step="1" oninput="triggerAutoSave()"
                   class="w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-white focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-rose-300 mb-1">Размер марша (Филлер)</label>
-                <input id="fieldMarchCap" type="number" min="0" step="100" oninput="triggerAutoSave()"
+                <input id="fieldMarchCap" type="number" min="0" step="1" oninput="triggerAutoSave()"
                   class="w-full bg-slate-950 border border-rose-500/40 rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-white focus:outline-none" />
               </div>
               <div>
@@ -844,64 +851,138 @@
       }
     }
 
-    function triggerAutoSave(immediate = false) {
-      if (isHydrating) return;
-      setAutoSaveIndicator('saving', 'Сохранение изменений...');
-      if (autoSaveTimer) clearTimeout(autoSaveTimer);
-
-      autoSaveTimer = setTimeout(() => {
-        executeBackgroundSave(!immediate);
-      }, immediate ? 50 : 750);
+    // 1.1. Независимые снимки исходных данных сервера и отображаемых значений.
+    const copyCardValue = value => JSON.parse(JSON.stringify(value));
+    let savedForm = null, savedBase = null, saving = null, uncertainSave = null;
+    let editNumber = 0, pendingEdits = false, explicitSave = false;
+    function rememberSession(data) {
+      try { sessionStorage.setItem('harmony_session_cache', JSON.stringify(data)); }
+      catch (_) { sessionStorage.removeItem('harmony_session_cache'); }
     }
 
-    async function executeBackgroundSave(isSilent = true) {
-      const code = getStoredPasscode();
-      if (!code) return;
-
-      const furnaceNum = document.getElementById('fieldFurnace').value.trim();
-      const furnaceIsCrystal = document.getElementById('fieldFurnaceCrystal').checked;
-      const furnaceFinal = furnaceNum ? `${furnaceNum}${furnaceIsCrystal ? ' (Крист)' : ''}` : '';
-
-      const tierNum = document.getElementById('fieldTroopTier').value.trim();
-      const tierIsCrystal = document.getElementById('fieldTroopTierCrystal').checked;
-      const tierFinal = tierNum ? `T${tierNum}${tierIsCrystal ? ' (Крист)' : ''}` : '';
-
-      localHeroesData._topEquipment = topEquipmentData;
-      localHeroesData._governor = governorData;
-
-      const cardPayload = {
-        nick: document.getElementById('fieldNick').value.trim(),
-        furnaceLevel: furnaceFinal,
-        troopTier: tierFinal,
-        rallyCap: Number(document.getElementById('fieldRallyCap').value) || 0,
-        marchCap: Number(document.getElementById('fieldMarchCap').value) || 0,
-        marchesCount: Number(document.getElementById('fieldMarchesCount').value) || 5,
-        heroesData: localHeroesData,
-        topEquipmentData: topEquipmentData
+    function readCardForm() {
+      const field = id => document.getElementById(id);
+      const furnace = field('fieldFurnace').value.trim();
+      const tier = field('fieldTroopTier').value.trim();
+      const heroes = copyCardValue(localHeroesData);
+      delete heroes._topEquipment;
+      delete heroes._alliance;
+      if (Object.keys(governorData).length || heroes._governor) heroes._governor = copyCardValue(governorData);
+      return {
+        nick: field('fieldNick').value.trim(),
+        furnaceLevel: furnace ? furnace + (field('fieldFurnaceCrystal').checked ? ' (Крист)' : '') : '',
+        troopTier: tier ? 'T' + tier + (field('fieldTroopTierCrystal').checked ? ' (Крист)' : '') : '',
+        rallyCap: Number(field('fieldRallyCap').value),
+        marchCap: Number(field('fieldMarchCap').value),
+        marchesCount: Number(field('fieldMarchesCount').value) || 5,
+        heroesData: heroes, topEquipmentData: copyCardValue(topEquipmentData)
       };
-
-      try {
-        const res = await callHarmonyApi({
-          action: 'save_card',
-          passcode: code,
-          silentAutoSave: isSilent,
-          card: cardPayload
-        });
-        if (res.ok) {
-          document.getElementById('cardUpdatedAt').textContent = res.updatedAt || 'Только что';
-          setAutoSaveIndicator('saved', `Сохранено в облаке (${res.updatedAt || 'сейчас'})`);
-
-          if (currentSession) {
-            currentSession.myCard = res.card || { ...currentSession.myCard, ...cardPayload, updatedAt: res.updatedAt };
-            sessionStorage.setItem('harmony_session_cache', JSON.stringify(currentSession));
-          }
-        } else {
-          setAutoSaveIndicator('error', 'Ошибка сохранения: ' + (res.error || 'сбой'));
-        }
-      } catch (err) {
-        setAutoSaveIndicator('error', 'Нет связи с таблицей');
-      }
     }
+
+    function triggerAutoSave(immediate = false) {
+      if (isHydrating || !savedForm) return;
+      editNumber++;
+      pendingEdits = true;
+      explicitSave = explicitSave || immediate;
+      setAutoSaveIndicator('saving', 'Сохранение изменений…');
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(flushCard, immediate ? 0 : 750);
+    }
+
+    function prepareSave() {
+      const form = readCardForm(), card = {}, base = {};
+      for (const k of Object.keys(form)) {
+        if (JSON.stringify(form[k]) === JSON.stringify(savedForm[k])) continue;
+        card[k] = form[k];
+        base[k] = savedBase[k];
+      }
+      return { form, payload: {action:'save_card_v11', scope:'self', card, base, confirmReviewed:explicitSave && !Object.keys(card).length, silentAutoSave:!explicitSave} };
+    }
+
+    async function sendPendingEdits() {
+      while (pendingEdits) {
+        const code = getStoredPasscode();
+        if (!code || !savedBase) {
+          setAutoSaveIndicator('error','Обновите страницу и войдите в портал.');
+          return false;
+        }
+        // После обрыва связи сначала уточняем результат прошлого сохранения.
+        if (!uncertainSave && ['fieldRallyCap','fieldMarchCap','fieldFurnace','fieldTroopTier'].some(id =>
+              document.getElementById(id).validity?.badInput)) {
+          setAutoSaveIndicator('error','Проверьте числовые поля карточки.');
+          return false;
+        }
+        const request = uncertainSave || prepareSave();
+        const keys = Object.keys(request.payload.card);
+        if (!keys.length && !request.payload.confirmReviewed) {
+          pendingEdits = explicitSave = false;
+          setAutoSaveIndicator('saved','Изменений для сохранения нет');
+          return true;
+        }
+        if (!request.form.nick) {
+          setAutoSaveIndicator('error','Введите ник игрока.');
+          return false;
+        }
+        if (!uncertainSave) explicitSave = false;
+        uncertainSave = request;
+        setAutoSaveIndicator('saving','Сохранение изменений…');
+        const res = await callHarmonyApi({...request.payload, passcode:code});
+        if (!res.ok) {
+          uncertainSave = null;
+          setAutoSaveIndicator('error',res.error || 'Не удалось сохранить карточку.');
+          return false;
+        }
+        if (!res.card) throw new Error('Нет подтверждения записи');
+        uncertainSave = null;
+        // Не принимаем чужие изменения за те, которые пользователь уже видел.
+        for (const k of keys) {
+          savedForm[k] = request.form[k];
+          savedBase[k] = copyCardValue(res.card[k]);
+        }
+        currentSession.myCard = res.card;
+        currentSession.user.nick = res.card.nick;
+        rememberSession(currentSession);
+        document.getElementById('cardUpdatedAt').textContent = res.updatedAt || 'Только что';
+        pendingEdits = JSON.stringify(readCardForm()) !== JSON.stringify(savedForm);
+        if (!pendingEdits) {
+          explicitSave = false;
+          setAutoSaveIndicator('saved','Сохранено в облаке (' + (res.updatedAt || 'сейчас') + ')');
+        }
+      }
+      return true;
+    }
+
+    function flushCard() {
+      clearTimeout(autoSaveTimer);
+      if (saving) return saving;
+      if (!pendingEdits) return Promise.resolve(true);
+      saving = sendPendingEdits().catch(() => {
+        setAutoSaveIndicator('error','Нет подтверждения от таблицы. Проверьте связь и повторите.');
+        return false;
+      }).finally(() => { saving = null; });
+      return saving;
+    }
+
+    async function canLeaveCard() {
+      if (!pendingEdits || await flushCard()) return true;
+      if (!confirm('Есть несохранённые изменения. Покинуть страницу и потерять эти правки?')) return false;
+      pendingEdits = false;
+      clearTimeout(autoSaveTimer);
+      return true;
+    }
+
+    document.addEventListener('click', async e => {
+      const link = e.target.closest('a.nav-pill[href]');
+      if (!link || !pendingEdits || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if (await canLeaveCard()) window.location.assign(link.href);
+    });
+    window.addEventListener('beforeunload', e => {
+      if (pendingEdits) { e.preventDefault(); e.returnValue = ''; }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && pendingEdits && !saving && !uncertainSave) flushCard();
+    });
 
     function initGenFilterButtons() {
       const container = document.getElementById('genFilterButtons');
@@ -1186,12 +1267,24 @@
     }
 
     async function callHarmonyApi(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...payload, page: 'index.html', userAgent: navigator.userAgent })
-      });
-      return await res.json();
+      const limitSave = payload.action === 'save_card_v11' && typeof AbortController !== 'undefined';
+      const controller = limitSave ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 45000) : null;
+      try {
+        const res = await fetch(API_URL, {
+          ...(controller ? {signal:controller.signal} : {}),
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, page: 'index.html', userAgent: navigator.userAgent })
+        });
+        const result = await res.json();
+        if (payload.action === 'save_card_v11' && !result.ok && String(result.error).includes('Неизвестный запрос')) {
+          result.error = 'Обновление сервера ещё не завершено. Повторите сохранение позже.';
+        }
+        return result;
+      } finally {
+        if (timer !== null) clearTimeout(timer);
+      }
     }
 
     async function handleLoginSubmit(e) {
@@ -1210,7 +1303,7 @@
         } else {
           sessionStorage.setItem('harmony_passcode', code);
           if (remember) localStorage.setItem('harmony_passcode', code);
-          sessionStorage.setItem('harmony_session_cache', JSON.stringify(res));
+          rememberSession(res);
           applySessionToUI(res);
         }
       } catch (err) {
@@ -1311,8 +1404,9 @@
 
       const u = data.user || {};
       const card = data.myCard || {};
-      localHeroesData = card.heroesData || {};
-      topEquipmentData = card.topEquipmentData || localHeroesData._topEquipment || { infantry: null, lancers: null, marksmen: null };
+      savedBase = copyCardValue(card);
+      localHeroesData = copyCardValue(card.heroesData || {});
+      topEquipmentData = copyCardValue(card.topEquipmentData || localHeroesData._topEquipment || { infantry: null, lancers: null, marksmen: null });
       governorData = localHeroesData._governor || {};
 
       const roleName = u.role || 'Боец';
@@ -1362,6 +1456,7 @@
       initGenFilterButtons();
       renderHeroesByGenerations();
       checkAndShowInboxMessages(data);
+      savedForm = readCardForm();
       isHydrating = false;
     }
 
@@ -1534,7 +1629,8 @@
       document.getElementById('previewModal').classList.remove('hidden');
     }
 
-    function logoutPortal() {
+    async function logoutPortal() {
+      if (!await canLeaveCard()) return;
       sessionStorage.removeItem('harmony_passcode');
       localStorage.removeItem('harmony_passcode');
       sessionStorage.removeItem('harmony_session_cache');
@@ -1556,9 +1652,11 @@
       }
 
       setAutoSaveIndicator('saving', 'Загрузка актуальной карточки...');
+      const beforeSync = editNumber;
       callHarmonyApi({ action: 'sync', passcode: code }).then(res => {
+        if (beforeSync !== editNumber || pendingEdits || code !== getStoredPasscode()) return;
         if (res.ok) {
-          sessionStorage.setItem('harmony_session_cache', JSON.stringify(res));
+          rememberSession(res);
           applySessionToUI(res);
           setAutoSaveIndicator('saved', 'Синхронизировано с базой');
         } else {
@@ -1566,7 +1664,9 @@
           document.getElementById('portalApp').classList.add('hidden');
         }
       }).catch(() => {
-        setAutoSaveIndicator('error', 'Автономный режим (нет связи)');
+        if (beforeSync !== editNumber || pendingEdits) return;
+        if (!currentSession) document.getElementById('authScreen').classList.remove('hidden');
+        setAutoSaveIndicator('error', 'Нет связи с таблицей. Обновите страницу.');
       });
     });
   </script>
