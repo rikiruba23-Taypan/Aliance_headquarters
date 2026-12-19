@@ -83,7 +83,7 @@ main{padding-top:16px}.brand{gap:7px;font-size:13px}.brand svg{width:27px}.brand
 <button class="soft" id="reset">Сбросить</button><button class="primary contact">Подключить</button></div>
 <div id="area"><div id="loading">Открываем штаб…</div></div></section>
 <dialog id="contact"><button class="close" aria-label="Закрыть" onclick="this.parentNode.close()">×</button><h2>Подключить свой альянс</h2>
-<p>Скопируйте заявку и отправьте её Виталию в личных сообщениях ВК. Стоимость и условия можно уточнить там же.</p>
+<p>Чтобы узнать стоимость и условия подключения, скопируйте заявку и отправьте её разработчику Alliance HQ в личном сообщении ВК.</p>
 <label>Название или тег альянса<input id="group" maxlength="36" placeholder="Например, NTH"></label>
 <label>Номер штата<input id="realm" inputmode="numeric" maxlength="8" placeholder="Необязательно"></label>
 <label>Текст заявки<textarea rows="4" id="proposal"></textarea></label>
@@ -378,7 +378,7 @@ el('reset').onclick=()=>{
 el('exit').onclick=end;
 function proposal(){
   const group=el('group').value.trim(),realm=el('realm').value.trim();
-  el('proposal').value='Виталий, здравствуйте! Посмотрел демоверсию Alliance HQ для Whiteout Survival. Хочу подключить альянс'+(group?' «'+group+'»':'')+(realm?' из штата №'+realm:'')+'. Подскажите, пожалуйста, стоимость и условия.';
+  el('proposal').value='Здравствуйте! Хочу подключить альянс'+(group?' «'+group+'»':'')+(realm?' из штата №'+realm:'')+' к Alliance HQ. Подскажите, пожалуйста, сколько это стоит и как проходит подключение.';
   el('hint').textContent='Форма ничего не отправляет автоматически.';
 }
 proposal();el('group').oninput=el('realm').oninput=proposal;
