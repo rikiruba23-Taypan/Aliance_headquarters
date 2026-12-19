@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Альянс «Гармония» — Личный Кабинет и Герои (Whiteout Survival)</title>
+  <title>Alliance HQ · Альянс «Гармония»</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,13 +92,68 @@
     }
     #floatingSaveText { overflow-wrap: anywhere; }
   </style>
-</head>
+<style>#authScreen{position:relative;isolation:isolate;color:#f1f8ff;background:radial-gradient(ellipse at 60% 83%,#488ea2,transparent 58%),linear-gradient(165deg,#061427 12%,#153d58 80%);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+#authScreen[hidden],#authScreen .hidden{display:none!important}
+#authScreen *{box-sizing:border-box}
+#authScreen a,#authScreen button{cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;color:inherit;touch-action:manipulation}
+#authScreen :focus-visible{outline:3px solid #ffc379;outline-offset:3px}
+#authScreen .hq-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;background:linear-gradient(120deg,#071525,transparent 60%)}
+#authScreen .hq-sky svg{position:absolute;bottom:0;left:0;width:100%;height:100%}
+#authScreen .hq-wrap{width:min(1150px,90%);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;margin:auto}
+#authScreen .hq-header,#authScreen .hq-logo,#authScreen .hq-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#authScreen .hq-header{padding:25px 0;border-bottom:1px solid #abd7fd26}
+#authScreen .hq-logo{font-size:23px;letter-spacing:-.04em;font-weight:750}
+#authScreen .hq-logo b,#authScreen .hq-bottom a{color:#92efe0}
+#authScreen .hq-link{font-size:14px;font-weight:600;color:#d4e8f4}
+#authScreen .hq-center{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5%;flex:1;padding:clamp(42px,8vh,115px) 0}
+#authScreen .hq-kicker{display:flex;gap:10px;align-items:center;font-size:12px;line-height:1.4;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#8ce5dc}
+#authScreen .hq-kicker:before{content:"";width:24px;height:2px;background:currentColor}
+#authScreen h1{font-size:clamp(50px,6.1vw,86px);font-weight:810;margin:18px 0 22px;line-height:1.01;letter-spacing:-.055em}
+#authScreen h1 em{font-style:normal;color:#a6eee6}
+#authScreen p{font-size:clamp(16px,1.58vw,19px);color:#e0edf7;line-height:1.55;max-width:480px;margin:0;text-shadow:0 2px 6px #051428}
+#authScreen .hq-demo,#authScreen #loginSubmitBtn{border:0;border-radius:13px;font-size:16px;font-weight:750;min-height:52px;padding:12px 24px;color:#0b2433}
+#authScreen .hq-demo{margin-top:30px;background:linear-gradient(110deg,#ffcc85,#ffac55);gap:22px;box-shadow:0 6px 24px #44200640}
+#authScreen .hq-demo span{font-size:23px;line-height:1}
+#authScreen .hq-sub{color:#d5e5f1;margin-top:12px;font-size:13px;text-shadow:0 1px 5px #07162a}
+#authScreen .hq-login{justify-self:end;width:100%;max-width:413px;border:1px solid #91c6e050;background:linear-gradient(150deg,#112c44f5,#09192ef7);padding:clamp(23px,3vw,40px);border-radius:24px;box-shadow:0 24px 56px #06142655}
+#authScreen .hq-login .hq-kicker{font-size:10px;letter-spacing:.17em}
+#authScreen h2{color:#fff;font-size:clamp(22px,2.1vw,28px);font-weight:730;letter-spacing:-.035em;margin:8px 0 26px;line-height:1.25}
+#authScreen label{display:block;color:#dcebf6;font-weight:550;font-size:14px}
+#authScreen .hq-input{position:relative;margin:8px 0 16px}
+#authScreen #passcodeInput,#authScreen .hq-fake{margin:0;width:100%;color:#e5f1ff;background:#061528;border:1px solid #42637f;border-radius:12px;height:52px;padding:12px 54px 12px 14px;font:16px/1.5 system-ui}
+#authScreen .hq-fake{color:#a5bbd0;display:flex;align-items:center;padding-right:10px;font-size:14px}
+#authScreen .hq-eye{position:absolute;right:4px;top:3px;height:46px;width:46px;padding:0;background:transparent;border:0;color:#a9c8da}
+#authScreen #passEyeIcon:before{display:none}
+#authScreen #passEyeIcon:not(.fa-eye-slash) .hq-slash{display:none}
+#authScreen .hq-rem{display:flex;gap:9px;align-items:center;font-weight:450;font-size:13px;cursor:pointer}
+#authScreen #rememberDeviceCheck{width:17px;height:17px;margin:0;accent-color:#8ae5d8}
+#authScreen #loginErrorBox{padding:9px;margin-top:12px;background:#572336;color:#ffdce3;font-size:14px;border-radius:9px;overflow-wrap:anywhere}
+#authScreen #loginSubmitBtn{width:100%;margin-top:24px;background:#8be8dc}
+#authScreen a:hover,#authScreen button:hover{filter:brightness(1.13)}
+#authScreen .hq-bottom{font-size:13px;color:#b8d0e4;padding:22px 0;flex-wrap:wrap}
+#authScreen .hq-bottom a{font-weight:650}
+@media(max-width:780px){
+#authScreen .hq-wrap{max-width:480px}
+#authScreen .hq-header{padding:14px 0}
+#authScreen .hq-logo{font-size:19px;gap:7px}
+#authScreen .hq-logo svg{width:29px;height:34px}
+#authScreen .hq-link{font-size:12px;gap:4px}
+#authScreen .hq-center{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:24px;padding:28px 0 15px}
+#authScreen .hq-kicker{font-size:10px}
+#authScreen h1{font-size:clamp(38px,11vw,56px);margin:10px 0 12px}
+#authScreen p{font-size:15px;line-height:1.45}
+#authScreen .hq-login{max-width:none;padding:20px;border-radius:18px}
+#authScreen .hq-demo{width:100%;margin-top:18px;min-height:48px}
+#authScreen .hq-sub{margin-top:8px;text-align:center;font-size:12px}
+#authScreen h2{margin:6px 0 15px}
+#authScreen #loginSubmitBtn{margin-top:16px;min-height:46px}
+#authScreen .hq-bottom{font-size:12px;padding:15px 0}
+#authScreen .hq-sky svg{width:175%;left:-46%;opacity:.66}
+}
+</style></head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white relative">
 
-  <!-- Видеофон для экрана входа (файл assets/background.mp4) -->
-  <video id="bgVideo" autoplay muted loop playsinline class="bg-video">
-    <source src="assets/background.mp4" type="video/mp4">
-  </video>
+
 
   <!-- ПЛАВАЮЩИЙ ИНДИКАТОР СОХРАНЕНИЯ ПОВЕРХ ВСЕХ ОКОН -->
   <div id="floatingSaveToast" role="status" aria-live="polite"
@@ -116,56 +171,67 @@
   </div>
 
   <!-- ==================== ЭКРАН ВХОДА ==================== -->
-  <div id="authScreen" class="flex-1 flex items-center justify-center p-4 relative z-10">
-    <div class="glass-card max-w-md w-full rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-700/80">
-      <div class="flex flex-col items-center text-center">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-sky-950 border border-sky-300/30 mb-4">
-          <i class="fa-solid fa-shield-halved text-white text-2xl"></i>
-        </div>
-        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-sky-500/15 text-sky-300 border border-sky-500/30 font-semibold">
-          Whiteout Survival • Закрытый Штаб
-        </span>
-        <h1 class="text-2xl font-extrabold tracking-tight text-white mt-2">АЛЬЯНС «ГАРМОНИЯ»</h1>
-        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Введите ваш индивидуальный код доступа для входа в боевой портал.</p>
+<section id="authScreen" aria-label="Alliance HQ">
+  <div class="hq-sky" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="hq-fog" x2="0" y2="1"><stop stop-color="#4781a1"/><stop offset="1" stop-color="#103350"/></linearGradient>
+ <linearGradient id="hq-near" x2="0" y2="1"><stop stop-color="#194764"/><stop offset="1" stop-color="#051424"/></linearGradient>
+ <linearGradient id="hq-dusk"><stop stop-color="#061528" stop-opacity=".85"/><stop offset=".48" stop-color="#061528" stop-opacity=".38"/><stop offset=".62" stop-color="#061528" stop-opacity=".06"/><stop offset="1" stop-color="#061528" stop-opacity=".34"/></linearGradient>
+ <pattern id="hq-stars" width="302" height="192" patternUnits="userSpaceOnUse" fill="#c2fbff" opacity=".55"><circle cx="7" cy="12" r="1"/><circle cx="94" cy="48" r=".8"/><circle cx="251" cy="184" r="1.1"/><circle cx="144" cy="117" r=".8"/><circle cx="134" cy="174" r="1.3"/><circle cx="25" cy="134" r=".7"/><circle cx="249" cy="28" r=".9"/></pattern>
+ <path id="hq-fir" d="M0 0l-6 15h3l-6 11h4l-7 11h24L5 26h4L3 15h3Z"/>
+</defs>
+<path fill="url(#hq-stars)" d="M0 0h1440v600H0z"/>
+<g fill="none" stroke="#9dece2" opacity=".17"><circle cx="768" cy="369" r="188"/><circle cx="768" cy="369" r="205" stroke-dasharray="2 12"/><path d="M768 135v70M539 369h62m330 0h64M695 369h146M768 315v107"/></g>
+<path fill="#79d6de" opacity=".4" d="M768 151l7 23-7-4-7 4Z"/>
+<path fill="url(#hq-fog)" d="M0 623 90 531 145 552 290 357 425 489 476 463 580 541 661 406 716 447 768 361 836 435 859 422 988 539 1125 453 1210 505 1336 347 1440 449V900H0Z"/>
+<path fill="#9ad7e6" opacity=".56" d="M205 470l85-113 92 90-59-38-11 17-28-39-22 46-9-8zM609 491l52-85 55 41-53-21-10 33-5-13zM687 497l81-136 68 74-46-31 13 43-34-50-11 46-10-12-47 73 18-51zM1210 505l126-158 85 82-66-38 4 25-26-42-21 56-10-12z"/>
+<path fill="url(#hq-near)" d="M0 580 204 515 304 573 436 514 517 606 627 553 733 615 852 485 1010 607 1192 507 1321 590 1440 514V900H0Z"/>
+<path fill="#689eb5" opacity=".85" d="M735 615l117-130 110 86-47-21-12 5-49-46 6 46-17-20-47 54 12-36zM495 617l132-64 71 42-69-27-48 38 6-16z"/>
+<path fill="#12364e" d="M0 614 168 578 390 692 541 646 682 742 854 651 989 690 1160 585 1440 642V900H0Z"/>
+<path fill="#092238" d="M0 656 180 634 396 711 541 696 703 775 980 693 1182 719 1440 633V900H0Z"/>
+<g fill="#071d31"><use href="#hq-fir" transform="translate(0 641) scale(0.46)"/><use href="#hq-fir" transform="translate(10 627) scale(0.95)"/><use href="#hq-fir" transform="translate(20 601) scale(1.79)"/><use href="#hq-fir" transform="translate(30 638) scale(0.69)"/><use href="#hq-fir" transform="translate(40 634) scale(0.86)"/><use href="#hq-fir" transform="translate(50 613) scale(1.54)"/><use href="#hq-fir" transform="translate(60 611) scale(1.66)"/><use href="#hq-fir" transform="translate(70 630) scale(1.1)"/><use href="#hq-fir" transform="translate(80 611) scale(1.74)"/><use href="#hq-fir" transform="translate(90 617) scale(1.57)"/><use href="#hq-fir" transform="translate(100 633) scale(1.12)"/><use href="#hq-fir" transform="translate(110 652) scale(0.56)"/><use href="#hq-fir" transform="translate(120 640) scale(0.98)"/><use href="#hq-fir" transform="translate(130 637) scale(1.11)"/><use href="#hq-fir" transform="translate(140 663) scale(0.36)"/><use href="#hq-fir" transform="translate(150 663) scale(0.4)"/><use href="#hq-fir" transform="translate(160 620) scale(1.76)"/><use href="#hq-fir" transform="translate(170 660) scale(0.56)"/><use href="#hq-fir" transform="translate(180 627) scale(1.65)"/><use href="#hq-fir" transform="translate(190 661) scale(0.62)"/><use href="#hq-fir" transform="translate(200 634) scale(1.5)"/><use href="#hq-fir" transform="translate(210 632) scale(1.6)"/><use href="#hq-fir" transform="translate(220 629) scale(1.74)"/><use href="#hq-fir" transform="translate(230 638) scale(1.51)"/><use href="#hq-fir" transform="translate(240 661) scale(0.82)"/><use href="#hq-fir" transform="translate(250 677) scale(0.37)"/><use href="#hq-fir" transform="translate(260 660) scale(0.94)"/><use href="#hq-fir" transform="translate(270 676) scale(0.46)"/><use href="#hq-fir" transform="translate(280 665) scale(0.87)"/><use href="#hq-fir" transform="translate(290 658) scale(1.1)"/><use href="#hq-fir" transform="translate(300 675) scale(0.64)"/><use href="#hq-fir" transform="translate(310 657) scale(1.22)"/><use href="#hq-fir" transform="translate(320 643) scale(1.72)"/><use href="#hq-fir" transform="translate(330 662) scale(1.14)"/><use href="#hq-fir" transform="translate(340 663) scale(1.15)"/><use href="#hq-fir" transform="translate(350 657) scale(1.38)"/><use href="#hq-fir" transform="translate(360 689) scale(0.42)"/><use href="#hq-fir" transform="translate(370 656) scale(1.49)"/><use href="#hq-fir" transform="translate(380 689) scale(0.5)"/><use href="#hq-fir" transform="translate(390 672) scale(1.1)"/><use href="#hq-fir" transform="translate(400 659) scale(1.52)"/><use href="#hq-fir" transform="translate(410 698) scale(0.36)"/><use href="#hq-fir" transform="translate(420 666) scale(1.4)"/><use href="#hq-fir" transform="translate(430 661) scale(1.58)"/><use href="#hq-fir" transform="translate(440 690) scale(0.72)"/><use href="#hq-fir" transform="translate(450 661) scale(1.66)"/><use href="#hq-fir" transform="translate(460 661) scale(1.72)"/><use href="#hq-fir" transform="translate(470 700) scale(0.55)"/><use href="#hq-fir" transform="translate(480 673) scale(1.43)"/><use href="#hq-fir" transform="translate(490 670) scale(1.56)"/><use href="#hq-fir" transform="translate(500 699) scale(0.69)"/><use href="#hq-fir" transform="translate(510 675) scale(1.48)"/><use href="#hq-fir" transform="translate(520 699) scale(0.76)"/><use href="#hq-fir" transform="translate(530 683) scale(1.31)"/><use href="#hq-fir" transform="translate(540 693) scale(1.04)"/><use href="#hq-fir" transform="translate(550 709) scale(0.58)"/><use href="#hq-fir" transform="translate(560 680) scale(1.54)"/><use href="#hq-fir" transform="translate(570 686) scale(1.39)"/><use href="#hq-fir" transform="translate(580 687) scale(1.39)"/><use href="#hq-fir" transform="translate(590 680) scale(1.64)"/><use href="#hq-fir" transform="translate(600 705) scale(0.92)"/><use href="#hq-fir" transform="translate(610 682) scale(1.66)"/><use href="#hq-fir" transform="translate(620 701) scale(1.11)"/><use href="#hq-fir" transform="translate(630 683) scale(1.71)"/><use href="#hq-fir" transform="translate(640 770) scale(0.57)"/><use href="#hq-fir" transform="translate(650 771) scale(0.5)"/><use href="#hq-fir" transform="translate(660 745) scale(1.31)"/><use href="#hq-fir" transform="translate(670 768) scale(0.56)"/><use href="#hq-fir" transform="translate(680 739) scale(1.47)"/><use href="#hq-fir" transform="translate(690 743) scale(1.3)"/><use href="#hq-fir" transform="translate(700 746) scale(1.21)"/><use href="#hq-fir" transform="translate(710 733) scale(1.6)"/><use href="#hq-fir" transform="translate(720 758) scale(0.79)"/><use href="#hq-fir" transform="translate(730 731) scale(1.6)"/><use href="#hq-fir" transform="translate(740 725) scale(1.77)"/><use href="#hq-fir" transform="translate(750 760) scale(0.66)"/><use href="#hq-fir" transform="translate(760 737) scale(1.36)"/><use href="#hq-fir" transform="translate(770 760) scale(0.64)"/><use href="#hq-fir" transform="translate(780 742) scale(1.17)"/><use href="#hq-fir" transform="translate(790 731) scale(1.51)"/><use href="#hq-fir" transform="translate(800 749) scale(0.93)"/><use href="#hq-fir" transform="translate(810 730) scale(1.48)"/><use href="#hq-fir" transform="translate(820 748) scale(0.91)"/><use href="#hq-fir" transform="translate(830 752) scale(0.76)"/><use href="#hq-fir" transform="translate(840 719) scale(1.78)"/><use href="#hq-fir" transform="translate(850 746) scale(0.91)"/><use href="#hq-fir" transform="translate(860 731) scale(1.36)"/><use href="#hq-fir" transform="translate(870 729) scale(1.4)"/><use href="#hq-fir" transform="translate(880 760) scale(0.42)"/><use href="#hq-fir" transform="translate(890 725) scale(1.49)"/><use href="#hq-fir" transform="translate(900 725) scale(1.48)"/><use href="#hq-fir" transform="translate(910 719) scale(1.66)"/><use href="#hq-fir" transform="translate(920 755) scale(0.5)"/><use href="#hq-fir" transform="translate(930 745) scale(0.8)"/><use href="#hq-fir" transform="translate(940 715) scale(1.73)"/><use href="#hq-fir" transform="translate(950 723) scale(1.46)"/><use href="#hq-fir" transform="translate(960 757) scale(0.38)"/><use href="#hq-fir" transform="translate(970 723) scale(1.4)"/><use href="#hq-fir" transform="translate(980 746) scale(0.82)"/><use href="#hq-fir" transform="translate(990 757) scale(0.38)"/><use href="#hq-fir" transform="translate(1000 753) scale(0.45)"/><use href="#hq-fir" transform="translate(1010 744) scale(0.64)"/><use href="#hq-fir" transform="translate(1020 710) scale(1.62)"/><use href="#hq-fir" transform="translate(1030 723) scale(1.15)"/><use href="#hq-fir" transform="translate(1040 724) scale(1.03)"/><use href="#hq-fir" transform="translate(1050 714) scale(1.27)"/><use href="#hq-fir" transform="translate(1060 712) scale(1.25)"/><use href="#hq-fir" transform="translate(1070 732) scale(0.56)"/><use href="#hq-fir" transform="translate(1080 691) scale(1.76)"/><use href="#hq-fir" transform="translate(1090 732) scale(0.4)"/><use href="#hq-fir" transform="translate(1100 722) scale(0.64)"/><use href="#hq-fir" transform="translate(1110 690) scale(1.57)"/><use href="#hq-fir" transform="translate(1120 723) scale(0.46)"/><use href="#hq-fir" transform="translate(1130 701) scale(1.07)"/><use href="#hq-fir" transform="translate(1140 686) scale(1.47)"/><use href="#hq-fir" transform="translate(1150 712) scale(0.56)"/><use href="#hq-fir" transform="translate(1160 681) scale(1.48)"/><use href="#hq-fir" transform="translate(1170 695) scale(0.96)"/><use href="#hq-fir" transform="translate(1180 694) scale(0.9)"/><use href="#hq-fir" transform="translate(1190 685) scale(1.11)"/><use href="#hq-fir" transform="translate(1200 696) scale(0.69)"/><use href="#hq-fir" transform="translate(1210 690) scale(0.8)"/><use href="#hq-fir" transform="translate(1220 658) scale(1.74)"/><use href="#hq-fir" transform="translate(1230 662) scale(1.51)"/><use href="#hq-fir" transform="translate(1240 683) scale(0.8)"/><use href="#hq-fir" transform="translate(1250 658) scale(1.49)"/><use href="#hq-fir" transform="translate(1260 669) scale(1.09)"/><use href="#hq-fir" transform="translate(1270 655) scale(1.44)"/><use href="#hq-fir" transform="translate(1280 674) scale(0.78)"/><use href="#hq-fir" transform="translate(1290 667) scale(0.91)"/><use href="#hq-fir" transform="translate(1300 665) scale(0.9)"/><use href="#hq-fir" transform="translate(1310 662) scale(0.9)"/><use href="#hq-fir" transform="translate(1320 632) scale(1.78)"/><use href="#hq-fir" transform="translate(1330 645) scale(1.29)"/><use href="#hq-fir" transform="translate(1340 655) scale(0.89)"/><use href="#hq-fir" transform="translate(1350 657) scale(0.76)"/><use href="#hq-fir" transform="translate(1360 652) scale(0.85)"/><use href="#hq-fir" transform="translate(1370 647) scale(0.93)"/><use href="#hq-fir" transform="translate(1380 617) scale(1.77)"/><use href="#hq-fir" transform="translate(1390 641) scale(0.94)"/><use href="#hq-fir" transform="translate(1400 631) scale(1.18)"/><use href="#hq-fir" transform="translate(1410 625) scale(1.3)"/><use href="#hq-fir" transform="translate(1420 623) scale(1.28)"/><use href="#hq-fir" transform="translate(1430 607) scale(1.72)"/></g>
+<path fill="#061829" d="M0 656Q334 683 638 788L980 772 1440 659V900H0Z"/>
+<path fill="url(#hq-dusk)" d="M0 0h1440v900H0z"/>
+<g stroke="#c4fcf1" fill="#71edd3"><path d="M469 763 617 701 698 737 824 650 920 674" stroke-dasharray="4 7" fill="none" opacity=".52"/><circle cx="617" cy="701" r="3"/><circle cx="698" cy="737" r="3"/><circle cx="824" cy="650" r="5"/><circle cx="824" cy="650" r="13" fill="none" opacity=".5"/></g>
+</svg>
+</div>
+  <div class="hq-wrap">
+    <div class="hq-header">
+      <div class="hq-logo">
+        <svg aria-hidden="true" viewBox="0 0 44 48" width="38" height="42"><path d="M22 2 41 9V23Q40 36 22 46Q4 36 3 23V9Z" fill="#133956" stroke="#78e4da" stroke-width="2"/><path d="m8 29 10-17 5 9 5-6 8 14-9-7-5 7-5-8Z" fill="#b9fff4"/></svg>
+        <span>Alliance <b>HQ</b></span>
       </div>
-
-      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="mt-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Личный код доступа</label>
-          <div class="relative flex items-center">
-            <i class="fa-solid fa-key absolute left-3.5 text-slate-500 text-sm pointer-events-none"></i>
-            <input id="passcodeInput" type="password" required placeholder=""
-              class="w-full bg-slate-900/90 border border-slate-700 focus:border-sky-500 rounded-xl pl-10 pr-12 py-3 text-sm font-mono text-white placeholder-slate-500 focus:outline-none transition" />
-            <button type="button" onclick="togglePassVisibility()" class="absolute right-3.5 text-slate-400 hover:text-white text-sm p-1 focus:outline-none">
-              <i id="passEyeIcon" class="fa-regular fa-eye"></i>
-            </button>
-          </div>
-        </div>
-
-        <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300 select-none">
-          <input id="rememberDeviceCheck" type="checkbox" checked class="accent-sky-500 rounded w-4 h-4 cursor-pointer" />
-          <span>Запомнить меня на этом устройстве</span>
-        </label>
-
-        <div id="loginErrorBox" class="hidden rounded-xl bg-rose-950/70 border border-rose-500/40 px-3.5 py-2.5 text-xs text-rose-200 flex items-center gap-2">
-          <i class="fa-solid fa-triangle-exclamation text-rose-400 shrink-0"></i>
-          <span id="loginErrorText">Неверный код доступа</span>
-        </div>
-
-        <button id="loginSubmitBtn" type="submit"
-          class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-sm font-bold text-white shadow-lg shadow-sky-950 transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-right-to-bracket"></i>
-          <span>Войти в Штаб Альянса</span>
-        </button>
-      </form>
-      <a href="demo/guest.html" style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #34757c;border-radius:12px;padding:12px;background:#0d3440;color:#aff9ed;font-weight:700;font-size:14px;">
-        <i class="fa-solid fa-compass"></i> Попробовать демоверсию
-      </a>
-      <p class="text-center text-xs text-slate-400 mt-2">Без регистрации · Учебный альянс</p>
+      <a class="hq-link" href="https://vk.ru/vitaliyb12" target="_blank" rel="noopener noreferrer">Связаться в ВК <span aria-hidden="true">↗</span></a>
     </div>
+    <div class="hq-center">
+      <div class="hq-copy">
+        <div class="hq-kicker">Whiteout Survival</div>
+        <h1>Штаб вашего<br><em>альянса</em></h1>
+        <p>Соберите состав на Медведя, распределите отряды на Литейную и покажите бойцам их места на карте.</p>
+        <a class="hq-demo" href="demo/guest.html">Попробовать демо <span aria-hidden="true">→</span></a>
+        <div class="hq-sub">Без регистрации · 3 роли · 100 учебных бойцов</div>
+      </div>
+      <div class="hq-login">
+        <div class="hq-kicker">Для участников</div>
+        <h2>Альянс «Гармония»</h2>
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+  <label for="passcodeInput">Личный код доступа</label>
+  <div class="hq-input">
+    <input id="passcodeInput" type="password" required autocomplete="current-password">
+    <button class="hq-eye" type="button" aria-label="Показать или скрыть код" onclick="togglePassVisibility()">
+      <i id="passEyeIcon" class="fa-regular fa-eye"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="hq-slash" d="M2 2l20 20"/></svg></i>
+    </button>
   </div>
+  <label class="hq-rem"><input id="rememberDeviceCheck" type="checkbox" checked>Запомнить на этом устройстве</label>
+  <div id="loginErrorBox" class="hidden" role="alert"><span id="loginErrorText">Неверный код доступа</span></div>
+  <button id="loginSubmitBtn" type="submit">Войти в штаб</button>
+</form>
 
-  <!-- ==================== ПОРТАЛ ==================== -->
+      </div>
+    </div>
+    <div class="hq-bottom"><span>Alliance HQ &nbsp; / &nbsp; 1.3</span><a href="https://vk.ru/vitaliyb12" target="_blank" rel="noopener noreferrer">Подключить свой альянс ↗</a></div>
+  </div>
+</section>
   <div id="portalApp" class="hidden flex-1 flex flex-col relative z-10">
     <header class="sticky top-0 z-30 bg-slate-925/95 backdrop-blur-md border-b border-slate-800 px-4 py-2.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
